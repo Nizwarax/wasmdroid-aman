@@ -1,0 +1,28 @@
+#!/bin/sh
+# Unduh halaman wasmdroid dari release resmi, verifikasi SHA-256,
+# bongkar ke /opt/wasmdroid/site, arahkan relay ke domain sendiri.
+set -e
+cd /opt/wasmdroid
+python3 - <<'PY'
+import json, subprocess, zipfile, os, shutil, hashlib
+r = json.load(open('app/local/release.json'))
+page = r['page']
+url = r['url'] + page['name']
+print('unduh halaman', page['size'] // 1000000, 'MB dari', url)
+subprocess.run(['curl', '-sL', '--retry', '3', '-o', '/tmp/wd-page.zip', url], check=True)
+h = hashlib.sha256(open('/tmp/wd-page.zip', 'rb').read()).hexdigest()
+assert h == page['sha256'], f'SHA-256 halaman tidak cocok: {h}'
+shutil.rmtree('site.new', ignore_errors=True)
+os.makedirs('site.new')
+with zipfile.ZipFile('/tmp/wd-page.zip') as z:
+    for n in z.namelist():
+        assert not n.startswith('/') and '..' not in n.split('/'), n
+    z.extractall('site.new')
+shutil.rmtree('site', ignore_errors=True)
+os.rename('site.new', 'site')
+os.remove('/tmp/wd-page.zip')
+print('halaman terpasang, release', r['tag'])
+PY
+sed -i 's|ws://127.0.0.1:8497/wisp/|wss://android.badut.biz.id/wisp/|g' site/assets/*.js
+echo "relay diarahkan ke wss://android.badut.biz.id/wisp/"
+du -sh site

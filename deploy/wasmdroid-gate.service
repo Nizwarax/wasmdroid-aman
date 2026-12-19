@@ -1,0 +1,15 @@
+[Unit]
+Description=Gerbang login wasmdroid (proxy 8794 -> 8497)
+After=network-online.target wasmdroid.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/wasmdroid
+ExecStart=/opt/wasmdroid/node /opt/wasmdroid/gate.mjs
+Restart=on-failure
+RestartSec=3
+MemoryMax=200M
+
+[Install]
+WantedBy=multi-user.target

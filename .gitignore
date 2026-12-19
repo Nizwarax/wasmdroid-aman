@@ -1,0 +1,8 @@
+local-data/
+*.erofs
+*.kwsnap.gz
+*.kwsparse.gz
+.env
+*.key
+auth.json
+*.json.bak

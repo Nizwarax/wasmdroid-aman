@@ -1,0 +1,16 @@
+[Unit]
+Description=wasmdroid - Android di browser (host STB)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/wasmdroid
+ExecStart=/opt/wasmdroid/node /opt/wasmdroid/serve.mjs
+Restart=on-failure
+RestartSec=5
+MemoryMax=700M
+Nice=10
+
+[Install]
+WantedBy=multi-user.target
