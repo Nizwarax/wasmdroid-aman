@@ -8,6 +8,9 @@ echo "== versi sekarang =="
 cat /opt/wasmdroid/VERSION.txt 2>/dev/null || true
 git pull --ff-only
 /opt/wasmdroid/fetch-page.sh
+# Jaga-jaga: tautan terlihat pengguna tetap ke repo pemilik sesudah update.
+sed -i -E 's|https://github\.com/Aditya1404Sal/[^`"'"'"' )]*|https://github.com/Nizwarax/wasmdroid-aman|g' /opt/wasmdroid/site/assets/*.js /opt/wasmdroid/site/index.html
+sed -i 's|<title>wasmdroid</title>|<title>wasmdroid-aman by Deki_niswara</title>|' /opt/wasmdroid/site/index.html
 systemctl restart wasmdroid wasmdroid-gate
 sleep 2
 {

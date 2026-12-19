@@ -25,4 +25,8 @@ print('halaman terpasang, release', r['tag'])
 PY
 sed -i 's|ws://127.0.0.1:8497/wisp/|wss://android.badut.biz.id/wisp/|g' site/assets/*.js
 echo "relay diarahkan ke wss://android.badut.biz.id/wisp/"
+# Semua tautan yang terlihat pengguna (menu Sumber dll) ke repo pemilik.
+sed -i -E 's|https://github\.com/Aditya1404Sal/[^`"'"'"' )]*|https://github.com/Nizwarax/wasmdroid-aman|g' site/assets/*.js site/index.html
+sed -i 's|<title>wasmdroid</title>|<title>wasmdroid-aman by Deki_niswara</title>|' site/index.html
+echo "tautan Sumber diarahkan ke github.com/Nizwarax/wasmdroid-aman"
 du -sh site
