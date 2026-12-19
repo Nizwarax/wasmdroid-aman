@@ -1,0 +1,65 @@
+name: Mirror release wasmdroid-aman
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      UPSTREAM_BASE: https://github.com/Aditya1404Sal/wasmdroid/releases/download/v0.0.1
+      TAG: v0.0.1-aman
+    steps:
+      - name: Unduh dan verifikasi aset
+        run: |
+          set -euo pipefail
+          mkdir -p assets && cd assets
+          cat > SHA256SUMS.txt <<'EOF'
+          25b3694716302df89192b2b07dece3faf82a100e4ef8aae6566af6a4d2309847  android-25b3694716302df8.erofs
+          e69b43ec7cd46cc08014bd95b0d4f56591ec884717bd6e17eaaccc54fcea2578  set-1080-4cpus-data.kwsparse.gz
+          eb1409b302f4ab9e2d26272f77e966f9b54f9d68add52155355760f7b57efd75  set-1080-4cpus-home.kwsnap.gz
+          06183d257cca7df524105eda36b74447dee0c4fe51e6cc1af076fcf001de94d9  set-1080-8cpus-data.kwsparse.gz
+          dcd74a066264f91d79fea85b61b8146a2863d19ea3e0fbac7cee0bf8e3a325f0  set-1080-8cpus-home.kwsnap.gz
+          33a281d8a633e955e0f0d1e75e063cdfffca5e402840fd21dc27fd6c3e65643a  set-1440-4cpus-data.kwsparse.gz
+          f3f04bd6ef1d9f710666dff11958c15ad09343cac5464167407ac14444a4130e  set-1440-4cpus-home.kwsnap.gz
+          012bfe7565cc9406607328b30f480997230463fbf9ce8cbd2220eb20323ae7b8  set-1440-8cpus-data.kwsparse.gz
+          1e8b774890e34ec8bae4151495a6006b882c9fb8d19a3c4b8939d18311b0ab97  set-1440-8cpus-home.kwsnap.gz
+          6daa8e78ab22555c44db313e0c12d55e1583e4ff0b9abcc0e6a0c3dc9d743460  wasmdroid-page.zip
+          EOF
+          while read -r _hash file; do
+            echo "Unduh $file"
+            curl -fL --retry 5 --retry-delay 5 -o "$file" "$UPSTREAM_BASE/$file"
+          done < SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          ls -lh
+
+      - name: Publish release di repo ini
+        run: |
+          set -euo pipefail
+          cd assets
+          notes="Mirror aset wasmdroid-aman, terverifikasi SHA-256 (lihat SHA256SUMS.txt). Berbasis wasmdroid (c) 2026 Aditya Salunkhe (MIT)."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" --clobber \
+              android-25b3694716302df8.erofs \
+              set-1080-4cpus-data.kwsparse.gz set-1080-4cpus-home.kwsnap.gz \
+              set-1080-8cpus-data.kwsparse.gz set-1080-8cpus-home.kwsnap.gz \
+              set-1440-4cpus-data.kwsparse.gz set-1440-4cpus-home.kwsnap.gz \
+              set-1440-8cpus-data.kwsparse.gz set-1440-8cpus-home.kwsnap.gz \
+              wasmdroid-page.zip SHA256SUMS.txt
+          else
+            gh release create "$TAG" \
+              --title "wasmdroid-aman v0.0.1-aman" \
+              --notes "$notes" \
+              android-25b3694716302df8.erofs \
+              set-1080-4cpus-data.kwsparse.gz set-1080-4cpus-home.kwsnap.gz \
+              set-1080-8cpus-data.kwsparse.gz set-1080-8cpus-home.kwsnap.gz \
+              set-1440-4cpus-data.kwsparse.gz set-1440-4cpus-home.kwsnap.gz \
+              set-1440-8cpus-data.kwsparse.gz set-1440-8cpus-home.kwsnap.gz \
+              wasmdroid-page.zip SHA256SUMS.txt
+          fi
+          gh release view "$TAG"
