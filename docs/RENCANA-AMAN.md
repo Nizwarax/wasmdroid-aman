@@ -19,7 +19,7 @@
 3. Login pemilik di depan semua route (halaman, file, relay).
 4. Relay: hanya alamat publik (sudah bawaan), batasi port 80/443 (+853 bila perlu),
    batas kecepatan per sesi, tanpa log tujuan.
-5. Image/snapshot: ambil dari release resmi, verifikasi SHA-256 terhadap
+5. Image/snapshot: ambil dari release upstream, verifikasi SHA-256 terhadap
    `release.json` upstream, simpan hash-nya di repo fork. Hanya satu HP
    (1080, 4 CPU) dulu: total ~1,3 GB. Semua HP ~2,14 GB.
 6. Catat versi + hash di repo; upgrade = ganti file + hash, uji, baru pakai.

@@ -1,5 +1,5 @@
 [Unit]
-Description=wasmdroid - Android di browser (host STB)
+Description=wasmdroid-aman - Android di browser (host STB)
 After=network-online.target
 Wants=network-online.target
 

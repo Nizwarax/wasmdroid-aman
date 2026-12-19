@@ -1,6 +1,6 @@
 #!/bin/sh
-# Upgrade wasmdroid di STB ke versi terbaru.
-# Kode + halaman diambil ulang dari repo/release resmi; file Android besar
+# Upgrade wasmdroid-aman di STB ke versi terbaru.
+# Kode + halaman diambil ulang dari repo/release upstream; file Android besar
 # di-stream dari release, jadi upgrade tidak mengunduh 1,3 GB ke SD.
 set -e
 cd /opt/wasmdroid/app

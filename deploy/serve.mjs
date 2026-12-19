@@ -1,9 +1,9 @@
 // wasmdroid host STB, mode paling ringan:
 // - halaman (site/) disimpan lokal, kecil.
 // - file Android besar (image + snapshot HP) TIDAK disimpan di SD;
-//   di-stream per range dari file release GitHub resmi saat browser meminta.
+//   di-stream per range dari file release upstream saat browser meminta.
 //   Browser menyimpan unduhannya sendiri (OPFS), kunjungan berikutnya ringan.
-// - relay internet HP (/wisp/) tetap lewat STB ini (serve-local.mjs upstream).
+// - relay internet HP (/wisp/) tetap lewat STB ini (serve-local.mjs).
 import { readFileSync } from "node:fs";
 import { serveLocal } from "./app/local/serve-local.mjs";
 

@@ -1,10 +1,10 @@
 # Audit backend wasmdroid
 
-Tanggal audit: 2026-12-19. Sumber: clone dangkal `Aditya1404Sal/wasmdroid`
+Tanggal audit: 2026-12-19. Sumber: clone dangkal repo upstream wasmdroid
 commit `2e83d866` (2026-12-13), dibaca statis, tidak dijalankan.
 
 Catatan cakupan penting: source halaman web ada di submodule `unkernel`
-(`Aditya1404Sal/unkernel`, cabang `wasmdroid/v3`) dan **belum diaudit**.
+(submodule unkernel upstream, cabang `wasmdroid/v3`) dan **belum diaudit**.
 Isi image Android (LineageOS + microG + Aurora + Fennec) juga tidak bisa
 diaudit dari repo ini; yang bisa dicek hanya hash-nya.
 

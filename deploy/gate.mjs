@@ -1,5 +1,5 @@
 // Gerbang login + proxy wasmdroid di STB Deki.
-// wasmdroid asli jalan di 127.0.0.1:8497 (local/run.mjs). Proxy ini di 127.0.0.1:8794
+// layanan wasmdroid-aman jalan di 127.0.0.1:8497 (local/run.mjs). Proxy ini di 127.0.0.1:8794
 // yang di-route Cloudflare Tunnel ke android.badut.biz.id.
 // Tanpa login, halaman dan relay internet (/wisp/) tidak bisa dipakai orang lain.
 import http from "node:http";

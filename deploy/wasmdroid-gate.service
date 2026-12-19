@@ -1,5 +1,5 @@
 [Unit]
-Description=Gerbang login wasmdroid (proxy 8794 -> 8497)
+Description=Gerbang login wasmdroid-aman (proxy 8794 -> 8497)
 After=network-online.target wasmdroid.service
 Wants=network-online.target
 

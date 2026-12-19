@@ -1,5 +1,5 @@
 #!/bin/sh
-# Unduh halaman wasmdroid dari release resmi, verifikasi SHA-256,
+# Unduh halaman wasmdroid-aman dari release upstream, verifikasi SHA-256,
 # bongkar ke /opt/wasmdroid/site, arahkan relay ke domain sendiri.
 set -e
 cd /opt/wasmdroid
