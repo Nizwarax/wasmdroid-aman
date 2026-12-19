@@ -1,13 +1,16 @@
 #!/bin/sh
-# Unduh halaman wasmdroid-aman dari release upstream, verifikasi SHA-256,
-# bongkar ke /opt/wasmdroid/site, arahkan relay ke domain sendiri.
+# Unduh halaman wasmdroid-aman dari release Nizwarax/wasmdroid-aman,
+# verifikasi SHA-256, bongkar ke /opt/wasmdroid/site, arahkan relay ke
+# domain sendiri. Semua aset dari akun pemilik, bukan upstream.
 set -e
 cd /opt/wasmdroid
 python3 - <<'PY'
 import json, subprocess, zipfile, os, shutil, hashlib
 r = json.load(open('app/local/release.json'))
 page = r['page']
-url = r['url'] + page['name']
+RELEASE_TAG = 'v0.0.1-aman'
+url = ('https://github.com/Nizwarax/wasmdroid-aman/releases/download/'
+       + RELEASE_TAG + '/' + page['name'])
 print('unduh halaman', page['size'] // 1000000, 'MB dari', url)
 subprocess.run(['curl', '-sL', '--retry', '3', '-o', '/tmp/wd-page.zip', url], check=True)
 h = hashlib.sha256(open('/tmp/wd-page.zip', 'rb').read()).hexdigest()
@@ -21,7 +24,7 @@ with zipfile.ZipFile('/tmp/wd-page.zip') as z:
 shutil.rmtree('site', ignore_errors=True)
 os.rename('site.new', 'site')
 os.remove('/tmp/wd-page.zip')
-print('halaman terpasang, release', r['tag'])
+print('halaman terpasang, release', RELEASE_TAG, '(Nizwarax/wasmdroid-aman)')
 PY
 sed -i 's|ws://127.0.0.1:8497/wisp/|wss://android.badut.biz.id/wisp/|g' site/assets/*.js
 echo "relay diarahkan ke wss://android.badut.biz.id/wisp/"

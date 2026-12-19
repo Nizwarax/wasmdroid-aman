@@ -1,11 +1,18 @@
-// wasmdroid host STB, mode paling ringan:
+// wasmdroid-aman host STB, mode paling ringan:
 // - halaman (site/) disimpan lokal, kecil.
 // - file Android besar (image + snapshot HP) TIDAK disimpan di SD;
-//   di-stream per range dari file release upstream saat browser meminta.
-//   Browser menyimpan unduhannya sendiri (OPFS), kunjungan berikutnya ringan.
+//   di-stream per range dari release Nizwarax/wasmdroid-aman saat browser
+//   meminta. Browser menyimpan unduhannya sendiri (OPFS), kunjungan
+//   berikutnya ringan.
 // - relay internet HP (/wisp/) tetap lewat STB ini (serve-local.mjs).
 import { readFileSync } from "node:fs";
 import { serveLocal } from "./app/local/serve-local.mjs";
+
+// Semua aset diambil dari release akun pemilik sendiri, bukan upstream.
+// Nama file, ukuran, dan SHA-256 tetap dari release.json bawaan aplikasi.
+const RELEASE_TAG = "v0.0.1-aman";
+const RELEASE_BASE =
+  `https://github.com/Nizwarax/wasmdroid-aman/releases/download/${RELEASE_TAG}/`;
 
 const release = JSON.parse(
   readFileSync(new URL("./app/local/release.json", import.meta.url), "utf8")
@@ -40,7 +47,7 @@ const bucket = {
       length = Math.max(0, Math.min(r.length ?? f.size - offset, f.size - offset));
     }
     if (offset >= f.size) throw new Error("range past end");
-    const res = await fetch(release.url + encodeURIComponent(f.name), {
+    const res = await fetch(RELEASE_BASE + encodeURIComponent(f.name), {
       headers: { range: `bytes=${offset}-${offset + length - 1}` },
       redirect: "follow",
     });
@@ -48,7 +55,7 @@ const bucket = {
       throw new Error(`release file ${f.name}: HTTP ${res.status}`);
     let body = res.body;
     if (res.status === 200 && (offset > 0 || length < f.size)) {
-      // Upstream mengabaikan Range: potong stream sendiri.
+      // Server mengabaikan Range: potong stream sendiri.
       let skip = offset, left = length;
       const reader = body.getReader();
       body = new ReadableStream({
@@ -81,4 +88,6 @@ await serveLocal({
   port: 8497,
   bucket,
 });
-console.log(`wasmdroid (stream) di http://127.0.0.1:8497, release ${release.tag}`);
+console.log(
+  `wasmdroid-aman (stream) di http://127.0.0.1:8497, release ${RELEASE_TAG} (Nizwarax/wasmdroid-aman)`
+);

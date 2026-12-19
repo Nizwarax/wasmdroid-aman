@@ -17,8 +17,15 @@ snapshot, dan relay internet milik sendiri.
 Sudah terpasang di STB pemilik (2026-12-19) di `android.badut.biz.id`:
 relay internet HP virtual lewat STB sendiri,
 gerbang login pemilik di depan halaman + relay, sehingga SD STB hanya
-terpakai ~167 MB. Catatan teknis: file Android besar masih di-stream per
-range dari release upstream (SHA-256 terverifikasi), bukan disimpan di STB.
+terpakai ~167 MB.
+
+Semua aset (halaman, image Android, snapshot HP) dimirror ke release
+repo ini sendiri, tag `v0.0.1-aman`, dengan SHA-256 yang sama persis
+seperti asalnya dan terverifikasi sebelum di-upload. Skrip deploy
+(`deploy/serve.mjs`, `deploy/fetch-page.sh`, `deploy/update.sh`)
+mengarah ke release `Nizwarax/wasmdroid-aman`, bukan ke upstream lagi.
+File Android besar tetap di-stream per range saat browser meminta dan
+tersimpan di browser pengguna, bukan di SD STB.
 
 - `docs/AUDIT.md` — audit backend versi upstream dan risikonya.
 - `docs/RENCANA-AMAN.md` — rancangan versi self-host aman dan kebutuhan ukurannya.
